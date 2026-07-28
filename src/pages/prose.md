@@ -108,6 +108,8 @@ Visit the [Tailwind Typography docs](https://tailwindcss.com/docs/typography-plu
 
 ## Ordered List — 4 Levels Deep
 
+<div class="legal">
+
 1. First top-level step: set up the project by running `pnpm create astro` and following the interactive prompts to choose a template, TypeScript settings, and whether to initialize a git repository
 2. Second top-level step: install dependencies
    1. Add Tailwind via `npx astro add tailwind --yes` — this patches `astro.config.mjs` and scaffolds `global.css` automatically without manual configuration
@@ -125,6 +127,8 @@ Visit the [Tailwind Typography docs](https://tailwindcss.com/docs/typography-plu
 3. Third top-level step: wrap content in the prose class by adding `class="prose"` to the containing `<article>` element, then optionally extend with modifiers such as `prose-lg`, `prose-slate`, or `prose-invert` for dark backgrounds
 4. Fourth top-level step: customize the prose theme inside your CSS using the `@plugin` configuration API or Tailwind's `theme` extension to override colors, font sizes, and spacing tokens at a global level
 5. Fifth top-level step: ship it
+
+</div>
 
 ---
 

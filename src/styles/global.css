@@ -1,2 +1,68 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Legal numbering for ordered lists: 1 → 1.1 → 1.1.1 → 1.1.1.1
+   Opt-in by wrapping the list in <div class="legal"> — prose ol is untouched. */
+.legal ol {
+  list-style: none;
+  counter-reset: level-1;
+  padding-left: 0;
+}
+
+.legal ol > li {
+  counter-increment: level-1;
+  padding-left: 2em;
+  position: relative;
+}
+
+.legal ol > li::before {
+  content: counter(level-1) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+}
+
+.legal ol > li > ol {
+  counter-reset: level-2;
+  padding-left: 0;
+}
+
+.legal ol > li > ol > li {
+  counter-increment: level-2;
+  padding-left: 2.5em;
+}
+
+.legal ol > li > ol > li::before {
+  content: counter(level-1) "." counter(level-2) ".";
+  font-weight: 400;
+}
+
+.legal ol > li > ol > li > ol {
+  counter-reset: level-3;
+  padding-left: 0;
+}
+
+.legal ol > li > ol > li > ol > li {
+  counter-increment: level-3;
+  padding-left: 3em;
+}
+
+.legal ol > li > ol > li > ol > li::before {
+  content: counter(level-1) "." counter(level-2) "." counter(level-3) ".";
+  font-weight: 400;
+}
+
+.legal ol > li > ol > li > ol > li > ol {
+  counter-reset: level-4;
+  padding-left: 0;
+}
+
+.legal ol > li > ol > li > ol > li > ol > li {
+  counter-increment: level-4;
+  padding-left: 3.5em;
+}
+
+.legal ol > li > ol > li > ol > li > ol > li::before {
+  content: counter(level-1) "." counter(level-2) "." counter(level-3) "." counter(level-4) ".";
+  font-weight: 400;
+}
